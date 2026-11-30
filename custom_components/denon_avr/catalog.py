@@ -80,6 +80,8 @@ def build(device, known_keys: frozenset[str] | set[str] = frozenset()) -> list[E
     add(EntityEntry("binary_sensor", "connectivity", "binary_sensor_connectivity"))
 
     # button -------------------------------------------------------------------
+    for action_id in profile.actions:
+        add(EntityEntry("button", "action", f"button_{action_id}", params={"action_id": action_id}))
     if device.graphic_eq.supported:
         add(EntityEntry("button", "eq_apply", "button_eq_apply", "eq"))
         add(EntityEntry("button", "eq_curve_copy", "button_eq_curve_copy", "eq"))

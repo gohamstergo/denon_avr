@@ -1,4 +1,15 @@
 # Denon AVR
+## THIS IS A FORK. DON'T USE THIS ONE. USE THE ORIGINAL FROM THE DEV BELOW.
+
+Personal fork of [LaserGuruGuy/denon_avr](https://github.com/LaserGuruGuy/denon_avr), kept in sync
+with upstream. Additions on top of upstream (AVR-X8500H, telnet):
+
+- **Trigger 1 / Trigger 2** switches for the 12 V trigger outputs (`TR1 ON|OFF`, `TR2 ON|OFF`).
+- **Info** button that sends the menu info command (`MNINF`); generic `actions` section in
+  `protocol_profile.json` for further stateless telnet buttons.
+
+Install in HACS: three-dot menu, **Custom repositories**, add
+`https://github.com/gohamstergo/denon_avr` as category **Integration**, then download it.
 
 [![GitHub Release][releases-shield]][releases]
 [![Maintainer][maintainer-shield]][maintainer]

@@ -374,6 +374,14 @@
       "speaker_preset": {"doc": "A Speaker Preset switch replaces the whole speaker setup: re-query everything speaker related on telnet and re-read the speakers and graphic EQ web documents.", "on": ["SPPR"], "queries": ["SSSPC ?", "SSCFR ?", "SSLEV ?", "SSSDE ?", "CV?", "SSLFL ?", "SSSWM ?", "PSFRONT?", "PSGEQ ?", "PSMULTEQ: ?", "PSDYNEQ ?", "PSDYNVOL ?", "PSREFLEV ?", "PSLFC ?", "PSCNTAMT ?", "PSSP: ?"], "web": ["speakers", "graphic_eq"], "debounce": 1.5}
     }
   },
+  "actions": {
+    "doc": "Momentary telnet commands with no state and no echo (the receiver sends nothing back). Each entry becomes a button; 'command' is sent verbatim. Verified on an AVR-X8500H.",
+    "menu_info": {
+      "command": "MNINF",
+      "icon": "mdi:information-outline",
+      "name": "Info"
+    }
+  },
   "controls": {
     "speaker_preset": {"group": "speaker", "scope": "feature", "feature": "SpeakerPreset", "kind": "enum", "query": "SPPR ?", "prefix": "SPPR ", "values": ["1", "2"], "labels": ["Speaker Preset 1", "Speaker Preset 2"], "doc": "Speaker Preset 1/2 (Web Control generation): each preset stores the whole speaker setup (layout, distances, levels, crossovers, LPF, Audyssey/Dirac, graphic EQ). Telnet first: SPPR ? answers SPPR 1 on the AVC-X3900H; silent on the AVR-X3600H. Gated on the speakers web menu SpeakerPreset. The set token SPPR <n> follows the protocol family; not yet verified live."},
     "system_power": {
@@ -743,6 +751,30 @@
       "max": 120,
       "step": 5,
       "doc": "Sleep timer in minutes ('OFF' when disabled). The receiver does not publish a range (its SleepTimer block is empty), so the protocol defined range is given here as a fallback."
+    },
+    "trigger_1": {
+      "group": "system",
+      "scope": "core",
+      "kind": "onoff",
+      "query": "TR1 ?",
+      "prefix": "TR1 ",
+      "on": "ON",
+      "off": "OFF",
+      "icon": "mdi:flash",
+      "name": "Trigger 1",
+      "doc": "12 V trigger output 1 (telnet 'TR1 ON|OFF')."
+    },
+    "trigger_2": {
+      "group": "system",
+      "scope": "core",
+      "kind": "onoff",
+      "query": "TR2 ?",
+      "prefix": "TR2 ",
+      "on": "ON",
+      "off": "OFF",
+      "icon": "mdi:flash",
+      "name": "Trigger 2",
+      "doc": "12 V trigger output 2 (telnet 'TR2 ON|OFF')."
     },
     "zone2_sleep_timer": {"group": "system", "scope": "zone", "zone": "zone2", "kind": "minutes", "query": "Z2SLP?", "prefix": "Z2SLP", "off": "OFF", "min": 0, "max": 120, "step": 5, "doc": "Zone 2 sleep timer, same grammar as the main zone ('Z2SLPOFF', 'Z2SLP120'); answered on both receivers."},
     "eco_mode": {

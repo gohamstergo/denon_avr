@@ -380,6 +380,9 @@ class DenonAvrDevice:
     async def async_set_control(self, control_id: str, value: object) -> None:
         await self._control.set_control(control_id, value)
 
+    async def async_send_action(self, action_id: str) -> None:
+        await self._control.send_action(action_id)
+
     async def async_set_channel_trim(self, code: str, db: float) -> None:
         await self._control.set_channel_trim(code, db)
 

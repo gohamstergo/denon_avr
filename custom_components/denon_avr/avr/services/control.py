@@ -92,6 +92,13 @@ class ControlService:
             commands.control(self._profile, control_id, value, self._reported(control_id), self._reported_prefix(control_id))
         )
 
+    async def send_action(self, action_id: str) -> None:
+        """Send a profile action command (a stateless button press)."""
+
+        action = self._profile.actions.get(action_id)
+        if action:
+            await self._send(action.get("command"))
+
     async def set_channel_trim(self, code: str, db: float) -> None:
         await self._send(commands.channel_trim(self._profile, code, db))
 

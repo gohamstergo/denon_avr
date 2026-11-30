@@ -523,6 +523,12 @@
       "subwoofer_switch": {
         "name": "Subwoofer Switch"
       },
+      "trigger_1": {
+        "name": "Trigger 1"
+      },
+      "trigger_2": {
+        "name": "Trigger 2"
+      },
       "all_zone_stereo": {
         "name": "All Zone Stereo"
       },
@@ -617,6 +623,9 @@
       }
     },
     "button": {
+      "menu_info": {
+        "name": "Info"
+      },
       "eq_apply": {
         "name": "Apply"
       },

@@ -353,6 +353,18 @@
  "control:treble=1.5": [
   "PSTRE 515"
  ],
+ "control:trigger_1=False": [
+  "TR1 OFF"
+ ],
+ "control:trigger_1=True": [
+  "TR1 ON"
+ ],
+ "control:trigger_2=False": [
+  "TR2 OFF"
+ ],
+ "control:trigger_2=True": [
+  "TR2 ON"
+ ],
  "control:video_mode='AUTO'": [
   "VSVPMAUTO"
  ],

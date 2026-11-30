@@ -8,6 +8,13 @@
  },
  {
   "enabled": true,
+  "key": "button_menu_info",
+  "kind": "action",
+  "platform": "button",
+  "sub_device": null
+ },
+ {
+  "enabled": true,
   "key": "button_eq_apply",
   "kind": "eq_apply",
   "platform": "button",
@@ -1220,6 +1227,20 @@
  {
   "enabled": true,
   "key": "switch_all_zone_stereo",
+  "kind": "control",
+  "platform": "switch",
+  "sub_device": null
+ },
+ {
+  "enabled": true,
+  "key": "switch_trigger_1",
+  "kind": "control",
+  "platform": "switch",
+  "sub_device": null
+ },
+ {
+  "enabled": true,
+  "key": "switch_trigger_2",
   "kind": "control",
   "platform": "switch",
   "sub_device": null

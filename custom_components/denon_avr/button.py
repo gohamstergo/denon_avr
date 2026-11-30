@@ -23,6 +23,7 @@ async def async_setup_entry(
 
     coordinator = entry.runtime_data
     factories = {
+        "action": lambda e: DenonAvrActionButton(coordinator, e.params["action_id"]),
         "eq_apply": lambda e: DenonAvrEqApply(coordinator),
         "eq_curve_copy": lambda e: DenonAvrEqCurveCopy(coordinator),
         "eq_set_defaults": lambda e: DenonAvrEqSetDefaults(coordinator),
@@ -71,6 +72,21 @@ async def _checked(action) -> None:
 
     if not await action:
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="web_setting_not_applied")
+
+
+class DenonAvrActionButton(DenonAvrEntity, ButtonEntity):
+    """A stateless action button backed by a profile action command."""
+
+    def __init__(self, coordinator: DenonAvrCoordinator, action_id: str) -> None:
+        super().__init__(coordinator, f"button_{action_id}")
+        self._action_id = action_id
+        self._attr_translation_key = action_id
+        icon = coordinator.device.profile.actions[action_id].get("icon")
+        if icon:
+            self._attr_icon = icon
+
+    async def async_press(self) -> None:
+        await self.coordinator.device.async_send_action(self._action_id)
 
 
 class DenonAvrEqApply(DenonAvrEntity, ButtonEntity):
