@@ -1,19 +1,23 @@
 {
   "domain": "denon_avr",
   "name": "Denon AVR",
-  "codeowners": ["@LaserGuruGuy"],
+  "codeowners": ["@gohamstergo"],
   "config_flow": true,
-  "documentation": "https://github.com/LaserGuruGuy/denon_avr",
+  "documentation": "https://github.com/gohamstergo/denon_avr",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/LaserGuruGuy/denon_avr/issues",
+  "issue_tracker": "https://github.com/gohamstergo/denon_avr/issues",
   "loggers": ["custom_components.denon_avr"],
   "requirements": [],
   "ssdp": [
     {
       "deviceType": "urn:schemas-denon-com:device:AiosDevice:1",
       "manufacturer": "Denon"
+    },
+    {
+      "deviceType": "urn:schemas-denon-com:device:AiosDevice:1",
+      "manufacturer": "Marantz"
     }
   ],
-  "version": "1.1.2-hamster.2"
+  "version": "1.3.1-hamster.1"
 }
